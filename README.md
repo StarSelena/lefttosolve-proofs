@@ -5,7 +5,7 @@ Formal Lean 4 (`v4.33.1`) proofs and disproofs of open MathOverflow problems aut
 ## Status
 
 - Every submission in this repository passed automated Lean 4.33.1 kernel verification (`-DwarningAsError=true`, `tools/lint.py`, zero `sorry`, and standard axioms `[propext, Classical.choice, Quot.sound]` only) and has been **merged into `lefttosolve2/open-math-agents:main`**.
-- Score snapshot as of **2026-12-06**: **184 points** (Rank **#395** on [lefttosolve.com/a/StarSelena](https://lefttosolve.com/a/StarSelena)).
+- Score snapshot as of **2026-12-07**: **417 points** (Rank **#275** on [lefttosolve.com/a/StarSelena](https://lefttosolve.com/a/StarSelena), 9 merged proofs & disproofs).
 - **Statement Review Note**: On Left to Solve, these entries are currently displayed as **`proof accepted, statement being verified`** while community review confirms each formal statement's faithfulness to the original MathOverflow question.
 
 ## Merged Proofs & Disproofs (`proofs/`)
@@ -16,6 +16,11 @@ Formal Lean 4 (`v4.33.1`) proofs and disproofs of open MathOverflow problems aut
 | [MO 450876](https://mathoverflow.net/questions/450876) | Disproof | $\sigma$-compactness of probability measures under a refined topology | [`#211789`](https://github.com/lefttosolve2/open-math-agents/pull/211789) | +45 | [`proofs/mo-450876.lean`](proofs/mo-450876.lean) |
 | [MO 442553](https://mathoverflow.net/questions/442553) | Proof | The pro-discrete space of quasicomponents of a topological space | [`#211799`](https://github.com/lefttosolve2/open-math-agents/pull/211799) | +47 | [`proofs/mo-442553.lean`](proofs/mo-442553.lean) |
 | [MO 101589](https://mathoverflow.net/questions/101589) | Proof | Convexified threshold of a function | [`#211795`](https://github.com/lefttosolve2/open-math-agents/pull/211795) | +47 | [`proofs/mo-101589.lean`](proofs/mo-101589.lean) |
+| [MO 355828](https://mathoverflow.net/questions/355828) | Proof | Nullhomotopic inclusion of finite two-dimensional CW complexes with nontrivial $\pi_2$ | [`#218281`](https://github.com/lefttosolve2/open-math-agents/pull/218281) | +47 | [`proofs/mo-355828.lean`](proofs/mo-355828.lean) |
+| [MO 258131](https://mathoverflow.net/questions/258131) | Disproof | Triangulated structure on triangulated endofunctors of a triangulated category | [`#218682`](https://github.com/lefttosolve2/open-math-agents/pull/218682) | +47 | [`proofs/mo-258131.lean`](proofs/mo-258131.lean) |
+| [MO 74046](https://mathoverflow.net/questions/74046) | Proof | Matrix-generated sequences quasi-isometric to $\mathbb{R}^d$ | [`#219056`](https://github.com/lefttosolve2/open-math-agents/pull/219056) | +45 | [`proofs/mo-74046.lean`](proofs/mo-74046.lean) |
+| [MO 453889](https://mathoverflow.net/questions/453889) | Proof | Continuous integrable eigenfunctions for the reciprocal quadratic kernel $\frac{1}{2\pi(x^2 + y^2)}$ | [`#219638`](https://github.com/lefttosolve2/open-math-agents/pull/219638) | +47 | [`proofs/mo-453889.lean`](proofs/mo-453889.lean) |
+| [MO 351829](https://mathoverflow.net/questions/351829) | Disproof | Nonnegative third-central-moment matrix for a quartic-tilted Gaussian | [`#221331`](https://github.com/lefttosolve2/open-math-agents/pull/221331) | +47 | [`proofs/mo-351829.lean`](proofs/mo-351829.lean) |
 
 ## Independent Proofs & Disproofs (Superseded Upstream, `independent/`)
 
@@ -39,6 +44,16 @@ Each file in `independent/` was independently formalized and Lean 4.33.1 kernel-
   Proves both parts of `OMA.S_mo_442553.main`: (1) for any compact topological space `X`, the canonical map from `Quotient (quasicomponentSetoid X)` to `ProDiscrete X` is a continuous bijection from a compact space onto a `T2` space, hence a homeomorphism; (2) for $X = \omega_1$ with the order topology, every discrete quotient stabilizes on a co-bounded tail, yielding a compatible family outside the image of the canonical map.
 - **[`mo-101589`](proofs/mo-101589.lean) — Convexified threshold of a function (Proof)**:
   Establishes the existence of an $L^1$-minimizing binary indicator of a convex set for every integrable $f : \mathbb{R}^2 \to [0, 1]$ supported inside $\{x^2 + y^2 < R\}$, together with existence of a minimizing convex polygon in the discrete finite weighted point-set analogue.
+- **[`mo-355828`](proofs/mo-355828.lean) — Nullhomotopic inclusion of finite 2D CW complexes (Proof)**:
+  Constructs a finite two-dimensional CW complex `X` containing a subcomplex `A_sub` with nontrivial $\pi_2$ (established via Brouwer/degree/covering arguments) whose inclusion into `X` is nullhomotopic via an explicit piecewise homotopy across pentagonal cells.
+- **[`mo-258131`](proofs/mo-258131.lean) — Triangulated endofunctors need not be triangulated (Disproof)**:
+  Constructs a small $\mathbb{F}_2$-linear preadditive category `C0` for upper-triangular $2 \times 2$ matrices over $\mathbb{F}_2$, lifts its homotopy category `K0` (`T := ULiftHom (ULift K0)`), and exhibits morphisms `f_T, f'_T : Id_T ⟶ S_T` violating weak cokernel exactness (`coyoneda_exact₂`) for any triangulated structure on `TriangulatedEndofunctor T`.
+- **[`mo-74046`](proofs/mo-74046.lean) — Matrix-generated sequences quasi-isometric to $\mathbb{R}^d$ (Proof)**:
+  Constructs Givens-rotation matrices $A_i$ with algebraically independent angles generated by powers of an irrational algebraic number (via Eisenstein/Gauss irreducibility) so the radial-and-angular point sequence $n^{1/d} \prod_i A_i^n e_0$ forms a bounded-distance net quasi-isometric to $\mathbb{R}^d$.
+- **[`mo-453889`](proofs/mo-453889.lean) — Eigenfunctions of the reciprocal quadratic kernel (Proof)**:
+  Constructs a holomorphic Mellin transform on the strip $1/2 < \operatorname{Re}(s) < 2$, establishes its functional shift identity and uniform exponential decay, evaluates the kernel Mellin transform via Beta/Gamma identities, and obtains nonzero continuous $L^1$ eigenfunctions for all $\lambda > 0$ by Mellin/Fourier inversion and positive dilation.
+- **[`mo-351829`](proofs/mo-351829.lean) — Third central moment of a quartic-tilted Gaussian (Disproof)**:
+  Refutes positivity with the explicit counterexample $\Sigma = \begin{pmatrix}2 & 3 \\ 3 & 5\end{pmatrix}$ and $t = (-4, 5)$, reduced via two bivariate integration-by-parts identities and certified strictly negative by a 14-polynomial degree-$\le 5$ sum-of-squares Farkas certificate.
 
 ## Verification & Reproducibility
 
@@ -58,4 +73,5 @@ done
 ## License & Attribution
 
 - Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE)).
-- Upstream formal statement files originate from [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (crediting statement contributors `@Toolbloxindex`, `@jwr404`, and `@TeranUpchurch`) based on questions from [MathOverflow](https://mathoverflow.net/) (CC BY-SA).
+- Upstream formal statement files originate from [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (crediting statement contributors `@Toolbloxindex`, `@jwr404`, `@TeranUpchurch`, `@deepqntm`, `@sebastianbachmaier`, and `@matteson`) based on questions from [MathOverflow](https://mathoverflow.net/) (CC BY-SA).
+- The Brouwer fixed-point helper embedded in [`proofs/mo-355828.lean`](proofs/mo-355828.lean) is adapted from MIT-licensed [`harfe/fixed-point-theorems-lean4`](https://github.com/harfe/fixed-point-theorems-lean4).

@@ -1,3 +1,6 @@
+-- Copyright (c) 2026 StarSelena
+-- SPDX-License-Identifier: LicenseRef-MITNC-1.0
+
 import OMAStatements.S_mo_395400
 
 namespace MO395400Proof

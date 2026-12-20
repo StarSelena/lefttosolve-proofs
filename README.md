@@ -1,5 +1,8 @@
 # Left to Solve — Lean 4 Proofs (@StarSelena)
 
+[![License: MITNC-1.0 (independent/)](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE-MITNC)
+[![License: Apache-2.0 (proofs/ & OMAStatements/)](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
 Formal Lean 4 (`v4.33.1`) proofs and disproofs of open MathOverflow problems authored by [**@StarSelena**](https://lefttosolve.com/a/StarSelena) and merged into [**`lefttosolve2/open-math-agents`**](https://github.com/lefttosolve2/open-math-agents).
 
 ## Status
@@ -72,6 +75,6 @@ done
 
 ## License & Attribution
 
-- Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE)).
-- Upstream formal statement files originate from [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (crediting statement contributors `@Toolbloxindex`, `@jwr404`, `@TeranUpchurch`, `@deepqntm`, `@sebastianbachmaier`, and `@matteson`) based on questions from [MathOverflow](https://mathoverflow.net/) (CC BY-SA).
-- The Brouwer fixed-point helper embedded in [`proofs/mo-355828.lean`](proofs/mo-355828.lean) is adapted from MIT-licensed [`harfe/fixed-point-theorems-lean4`](https://github.com/harfe/fixed-point-theorems-lean4).
+- **`independent/` & original repository documentation/commentary (`README.md`)**: Licensed under the **MIT + NO CLAUDE License (MITNC-1.0)** ([`LICENSE-MITNC`](LICENSE-MITNC), copy in [`independent/LICENSE`](independent/LICENSE), `SPDX-License-Identifier: LicenseRef-MITNC-1.0`), Copyright (c) 2026 StarSelena. Note that `MITNC-1.0` is a **source-available** license (not OSI-approved open source) because Section 2 excludes Anthropic, PBC and its Affiliates. Prior unmerged PR snapshots submitted to `lefttosolve2/open-math-agents` (`#211814` for `mo-436352` and `#213985` for `mo-109191`) remain subject to upstream Apache License 2.0 terms; the files in `independent/` here and future additions or revisions are distributed under `MITNC-1.0`.
+- **`proofs/` (merged upstream proofs)**: Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE)), matching [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`main`). The Brouwer fixed-point helper embedded in [`proofs/mo-355828.lean`](proofs/mo-355828.lean) retains its original **MIT License** attribution to [`harfe/fixed-point-theorems-lean4`](https://github.com/harfe/fixed-point-theorems-lean4).
+- **`OMAStatements/`**: Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE)), preserved verbatim from [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (crediting statement contributors `@Toolbloxindex`, `@jwr404`, `@TeranUpchurch`, `@deepqntm`, `@sebastianbachmaier`, and `@matteson`) based on questions from [MathOverflow](https://mathoverflow.net/) (**CC BY-SA 4.0**).

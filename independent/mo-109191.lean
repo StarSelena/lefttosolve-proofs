@@ -1,3 +1,6 @@
+-- Copyright (c) 2026 StarSelena
+-- SPDX-License-Identifier: LicenseRef-MITNC-1.0
+
 import OMAStatements.S_mo_109191
 import Mathlib.Topology.MetricSpace.Perfect
 import Mathlib.Topology.Baire.CompleteMetrizable
